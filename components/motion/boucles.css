@@ -1,0 +1,46 @@
+/* Animations persistantes lentes (cycles de 24 à 27 s), CSS pur, arrêtables, figées sous reduced-motion. */
+.boucle-pause * , .boucle-pause *::before, .boucle-pause *::after { animation-play-state: paused !important; }
+
+/* Fiche de suivi : Reçue, puis Confirmée, puis Livrée. Cycle 24 s. */
+@keyframes suivi-2 { 0%, 22% { opacity: 0 } 30%, 92% { opacity: 1 } 98%, 100% { opacity: 0 } }
+@keyframes suivi-3 { 0%, 52% { opacity: 0 } 60%, 92% { opacity: 1 } 98%, 100% { opacity: 0 } }
+@keyframes suivi-ligne-1 { 0%, 8% { transform: scaleX(0) } 28%, 92% { transform: scaleX(1) } 98%, 100% { transform: scaleX(0) } }
+@keyframes suivi-ligne-2 { 0%, 38% { transform: scaleX(0) } 58%, 92% { transform: scaleX(1) } 98%, 100% { transform: scaleX(0) } }
+.suivi-a { animation-duration: 40s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-fill-mode: both; }
+.suivi-2 { animation-name: suivi-2; }
+.suivi-3 { animation-name: suivi-3; }
+.suivi-l1 { animation-name: suivi-ligne-1; transform-origin: left; }
+.suivi-l2 { animation-name: suivi-ligne-2; transform-origin: left; }
+
+@media (prefers-reduced-motion: reduce) {
+  .suivi-a { animation: none !important; }
+  .suivi-2 { opacity: 1; }
+  .suivi-3 { opacity: 0; }
+  .suivi-l1 { transform: none; }
+  .suivi-l2 { transform: scaleX(0); }
+}
+
+/* Pause globale (bouton du pied de page) : gèle toutes les animations du site. */
+html[data-animations="pause"] *, html[data-animations="pause"] *::before, html[data-animations="pause"] *::after { animation-play-state: paused !important; }
+
+
+/* Espace vendeur : barres d'exemple qui se remplissent en boucle (48 s), entrée douce des étapes, barre de navigation active. */
+@keyframes grandit { 0%, 4% { transform: scaleX(0) } 16%, 90% { transform: scaleX(1) } 97%, 100% { transform: scaleX(0) } }
+.grandit { animation: grandit 48s ease-in-out infinite both; animation-delay: var(--d, 0s); transform-origin: left; }
+@keyframes entre-etape { from { opacity: 0; transform: translateX(14px) } to { opacity: 1; transform: none } }
+.entre-etape { animation: entre-etape 800ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+@keyframes entre-barre { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+.entre-barre { animation: entre-barre 900ms cubic-bezier(0.22, 0.61, 0.36, 1) both; transform-origin: left; }
+@media (prefers-reduced-motion: reduce) { .grandit, .entre-etape, .entre-barre { animation: none !important; } }
+
+/* Boutiques /b : entrées uniques (pas de boucle) : ligne de catégorie qui se trace, barre de commande qui monte. */
+@keyframes trace-ligne { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+.trace-ligne::after { content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 100%; background: var(--color-leaf); transform-origin: left; animation: trace-ligne 1200ms cubic-bezier(0.22, 0.61, 0.36, 1) 200ms both; }
+@keyframes monte-panier { from { transform: translateY(100%); opacity: 0 } to { transform: none; opacity: 1 } }
+.monte-panier { animation: monte-panier 500ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) { .monte-panier, .trace-ligne::after { animation: none !important; } }
+
+/* Survol calme : les cartes grossissent de 3 % (pointeur précis seulement). Aucune boucle décorative. */
+.survol { transition: scale 400ms cubic-bezier(0.22, 0.61, 0.36, 1); }
+@media (hover: hover) and (pointer: fine) { .survol:hover { scale: 1.03; position: relative; z-index: 10; } }
+@media (prefers-reduced-motion: reduce) { .survol { transition: none; } .survol:hover { scale: 1; } }

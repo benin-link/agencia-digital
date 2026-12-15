@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2017",
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
@@ -19,7 +23,9 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": [
+        "./*"
+      ]
     }
   },
   "include": [
@@ -28,7 +34,79 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
-    "**/*.mts"
+    "**/*.mts",
+    ".next-v2/types/**/*.ts",
+    ".next-v2/dev/types/**/*.ts",
+    ".next-v3/types/**/*.ts",
+    ".next-v3/dev/types/**/*.ts",
+    ".next-qa2/types/**/*.ts",
+    ".next-qa2/dev/types/**/*.ts",
+    ".next-v4/types/**/*.ts",
+    ".next-v4/dev/types/**/*.ts",
+    ".next-v5/types/**/*.ts",
+    ".next-v5/dev/types/**/*.ts",
+    ".next-v6/types/**/*.ts",
+    ".next-v6/dev/types/**/*.ts",
+    ".next-v7/types/**/*.ts",
+    ".next-v7/dev/types/**/*.ts",
+    ".next-v8/types/**/*.ts",
+    ".next-v8/dev/types/**/*.ts",
+    ".next-v9/types/**/*.ts",
+    ".next-v9/dev/types/**/*.ts",
+    ".next-v10/types/**/*.ts",
+    ".next-v10/dev/types/**/*.ts",
+    ".next-v11/types/**/*.ts",
+    ".next-v11/dev/types/**/*.ts",
+    ".next-v12/types/**/*.ts",
+    ".next-v12/dev/types/**/*.ts",
+    ".next-v13/types/**/*.ts",
+    ".next-v13/dev/types/**/*.ts",
+    ".next-v14/types/**/*.ts",
+    ".next-v14/dev/types/**/*.ts",
+    ".next-v15/types/**/*.ts",
+    ".next-v15/dev/types/**/*.ts",
+    ".next-v16/types/**/*.ts",
+    ".next-v16/dev/types/**/*.ts",
+    ".next-v17/types/**/*.ts",
+    ".next-v17/dev/types/**/*.ts",
+    ".next-v18/types/**/*.ts",
+    ".next-v18/dev/types/**/*.ts",
+    ".next-v19/types/**/*.ts",
+    ".next-v19/dev/types/**/*.ts",
+    ".next-v20/types/**/*.ts",
+    ".next-v20/dev/types/**/*.ts",
+    ".next-v21/types/**/*.ts",
+    ".next-v21/dev/types/**/*.ts",
+    ".next-v22/types/**/*.ts",
+    ".next-v22/dev/types/**/*.ts",
+    ".next-v23/types/**/*.ts",
+    ".next-v23/dev/types/**/*.ts",
+    ".next-v24/types/**/*.ts",
+    ".next-v24/dev/types/**/*.ts",
+    ".next-v25/types/**/*.ts",
+    ".next-v25/dev/types/**/*.ts",
+    ".next-v26/types/**/*.ts",
+    ".next-v26/dev/types/**/*.ts",
+    ".next-v27/types/**/*.ts",
+    ".next-v27/dev/types/**/*.ts",
+    ".next-v28/types/**/*.ts",
+    ".next-v28/dev/types/**/*.ts",
+    ".next-v29/types/**/*.ts",
+    ".next-v29/dev/types/**/*.ts",
+    ".next-v30/types/**/*.ts",
+    ".next-v30/dev/types/**/*.ts",
+    ".next-v31/types/**/*.ts",
+    ".next-v31/dev/types/**/*.ts",
+    ".next-v32/types/**/*.ts",
+    ".next-v32/dev/types/**/*.ts",
+    ".next-v33/types/**/*.ts",
+    ".next-v33/dev/types/**/*.ts",
+    ".next-v34/types/**/*.ts",
+    ".next-v34/dev/types/**/*.ts",
+    ".next-v35/types/**/*.ts",
+    ".next-v35/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules"
+  ]
 }

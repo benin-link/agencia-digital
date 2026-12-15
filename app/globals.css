@@ -1,26 +1,333 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  /* Couleurs de marque */
+  --color-paper: #F6F0E2;
+  --color-sand: #EDE4CF;
+  --color-cream: #FCF9F1;
+  --color-linen: #D8CCAE;
+  --color-stem: #8C8467;
+  --color-ink: #15190F;
+  --color-ink-soft: #4A4F40;
+  --color-ink-pale: #6B6F5F;
+  /* Lin fané : texte discret sur fond sombre (vert encre, vert forêt) uniquement. */
+  --color-mist: #B9B39C;
+
+  --color-leaf: #1DB954;
+  --color-sprout: #2BC75F;
+  --color-meadow: #0F7A36;
+  --color-forest: #0E4430;
+  --color-deep: #0A2F21;
+
+  --color-sun: #E9A23B;
+  --color-sun-text: #9A5B00;
+
+  /* États */
+  --color-success: #17703E;
+  --color-success-bg: #E3F0E2;
+  --color-danger: #B3261E;
+  --color-danger-bg: #F6E1DB;
+  --color-warning: #8A5A00;
+  --color-warning-bg: #F7EBCB;
+  --color-info: #1F5F8B;
+  --color-info-bg: #E0EBF0;
+
+  /* Typographie */
+  --font-display: var(--font-fraunces), "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-instrument), "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-display: clamp(2.75rem, 1.6rem + 5.2vw, 5.25rem);
+  --text-display--line-height: 1.02;
+  --text-h1: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem);
+  --text-h1--line-height: 1.06;
+  --text-h2: clamp(1.875rem, 1.4rem + 2vw, 2.875rem);
+  --text-h2--line-height: 1.12;
+  --text-h3: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --text-h3--line-height: 1.2;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --text-lead--line-height: 1.55;
+
+  /* Rayons (4 à 10 px, jamais de pilule) */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+
+  /* Ombres */
+  --shadow-1: 0 1px 0 rgb(10 47 33 / 0.06), 0 1px 2px rgb(10 47 33 / 0.08);
+  --shadow-2: 0 2px 4px rgb(10 47 33 / 0.06), 0 8px 20px -6px rgb(10 47 33 / 0.14);
+  --shadow-3: 0 4px 8px rgb(10 47 33 / 0.08), 0 18px 36px -10px rgb(10 47 33 / 0.2);
+
+  /* Mouvement */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Points de rupture */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+}
+
+/* Alias shadcn/ui vers la palette de marque (un seul thème clair) */
+@theme inline {
+  --color-background: var(--color-paper);
+  --color-foreground: var(--color-ink);
+  --color-card: var(--color-cream);
+  --color-card-foreground: var(--color-ink);
+  --color-popover: var(--color-cream);
+  --color-popover-foreground: var(--color-ink);
+  --color-primary: var(--color-leaf);
+  --color-primary-foreground: var(--color-ink);
+  --color-secondary: var(--color-forest);
+  --color-secondary-foreground: var(--color-cream);
+  --color-muted: var(--color-sand);
+  --color-muted-foreground: var(--color-ink-soft);
+  --color-accent: var(--color-sand);
+  --color-accent-foreground: var(--color-ink);
+  --color-destructive: var(--color-danger);
+  --color-border: var(--color-linen);
+  --color-input: var(--color-stem);
+  --color-ring: var(--color-forest);
+}
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --dur-instant: 100ms;
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 560ms;
+  --dur-hero: 800ms;
+
+  --container: 1200px;
+  --gutter: 20px;
+  --section-y: 44px;
+}
+/* V2 : rythme resserré (44 / 64 / 56 px au lieu de 64 / 96 / 128 ; 56 en bureau car chaque section porte déjà un surtitre et un filet), les filets et les fonds alternés séparent les sections. */
+@media (min-width: 48rem) { :root { --gutter: 32px; --section-y: 64px; } }
+@media (min-width: 64rem) { :root { --gutter: 48px; --section-y: 56px; } }
+
+@layer base {
+  html { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); }
+  body { font-size: 1rem; line-height: 1.65; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; font-optical-sizing: auto; font-variation-settings: "SOFT" 50; }
+  /* Apple Design : le repérage (letter-spacing) dépend de la taille. Plus le titre est grand, plus il se resserre ; le corps de texte reste à 0. */
+  h1 { letter-spacing: -0.016em; font-variation-settings: "SOFT" 50, "opsz" 144; }
+  h2 { letter-spacing: -0.012em; font-variation-settings: "SOFT" 50, "opsz" 120; }
+  h3 { letter-spacing: -0.005em; }
+  .surtitre { font-variant-numeric: tabular-nums; }
+  /* Mot clé en italique Fraunces, forme la plus douce (SOFT 100). */
+  :where(h1, h2, h3, .titre-editorial) em { font-style: italic; font-weight: 500; font-variation-settings: "SOFT" 100; }
+  p { text-wrap: pretty; max-width: 62ch; }
+  :focus-visible { outline: 2px solid var(--color-forest); outline-offset: 2px; }
+  /* Matériaux translucides : sans transparence demandée, on revient à des fonds pleins. */
+  @media (prefers-reduced-transparency: reduce) { .verre { background-color: var(--color-paper) !important; backdrop-filter: none !important; } }
+  @media (prefers-contrast: more) { .verre { background-color: var(--color-paper) !important; backdrop-filter: none !important; border-color: var(--color-ink) !important; } }
+  .on-dark :focus-visible { outline-color: var(--color-sun); }
+  ::selection { background: var(--color-leaf); color: var(--color-ink); }
+  /* Sécurité : aucune forme pilule */
+  button, [role="button"], input, select, textarea, .badge { border-radius: var(--radius-sm); }
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@utility container-page {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@utility paper-grain {
+  background-image: url("/textures/grain.svg"); /* bruit statique, opacité 4 % */
+}
+
+/* Fonds vert encre : grain clair (7 %) et motif géométrique fin (7 %), statiques. Jamais de dégradé. */
+@utility texture-encre {
+  background-color: var(--color-deep);
+  background-image: url("/textures/grain-clair.svg"), url("/textures/motif.svg");
+  background-size: 240px 240px, 64px 64px;
+}
+/* Grille à filets fine sur fond clair (structure visible, décorative). */
+@utility grille-filets {
+  background-image:
+    linear-gradient(to right, rgb(216 204 174 / 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(216 204 174 / 0.55) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+/* Rangée défilante horizontale en mobile (glisser au doigt, accrochage), grille au-delà. Aucun défilement automatique. */
+@utility rangee-glisse {
+  position: relative; /* contient les textes sr-only (position absolue) : sinon ils élargissent la page */
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
+  padding-bottom: 0.75rem;
+  scrollbar-width: thin;
+}
+/* Petit libellé en capitales espacées (surtitres, numéros de section). */
+@utility surtitre {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/*
+ * Révélations (components/motion/hooks.ts, useRevelation). Sans attribut
+ * data-revelation, tout est visible : serveur, sans JavaScript, reduced-motion,
+ * élément déjà à l'écran au montage. "cache" n'est posé que sous la ligne de
+ * flottaison, avant la première peinture ; "revele" porte la transition.
+ */
+/* Blocs : découpe nette de haut en bas (clip-path) et montée, sans fondu. */
+.revelation[data-revelation="cache"] {
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(var(--rev-distance, 16px));
+}
+.revelation[data-revelation="revele"] {
+  clip-path: inset(-2rem);
+  transition:
+    clip-path var(--rev-duree, var(--dur-slow)) var(--ease-out),
+    transform var(--rev-duree, var(--dur-slow)) var(--ease-out);
+  transition-delay: var(--rev-delai, 0ms);
+}
+/* Volet : découpe de gauche à droite (panneau « Après »). */
+.revelation.volet[data-revelation="cache"] { clip-path: inset(0 100% 0 0); transform: none; }
+.revelation.volet[data-revelation="revele"] { clip-path: inset(-2rem); transition-duration: var(--dur-hero); transition-timing-function: var(--ease-in-out); }
+.revelation-groupe[data-revelation="cache"] > .revelation-enfant {
+  opacity: 0;
+  transform: translateY(var(--rev-distance, 16px));
+}
+.revelation-groupe[data-revelation="revele"] > .revelation-enfant {
+  transition:
+    opacity var(--rev-duree, var(--dur-slow)) var(--ease-out),
+    transform var(--rev-duree, var(--dur-slow)) var(--ease-out);
+  transition-delay: var(--rev-delai, 0ms);
+}
+.revelation-etapes[data-revelation="cache"] > .revelation-etape { opacity: 0; }
+.revelation-etapes[data-revelation="cache"] > .revelation-trait { transform: scaleY(0); }
+.revelation-etapes[data-revelation="revele"] > .revelation-etape {
+  transition: opacity var(--dur-base) var(--ease-out);
+  transition-delay: var(--rev-delai, 0ms);
+}
+.revelation-etapes[data-revelation="revele"] > .revelation-trait {
+  transition: transform var(--dur-hero) var(--ease-in-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* Filet de sécurité si la préférence change en cours de visite. */
+  .revelation[data-revelation],
+  .revelation.volet[data-revelation],
+  .revelation-groupe[data-revelation] > .revelation-enfant,
+  .revelation-etapes[data-revelation] > .revelation-etape,
+  .revelation-etapes[data-revelation] > .revelation-trait { opacity: 1; transform: none; clip-path: none; }
+  .revelation[data-revelation] { clip-path: none; }
+}
+
+/* Composants UI (agent composants) : séquence du hero, accordéon, photo révélée. */
+@layer components {
+  @keyframes apparait { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes hero-mot {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes hero-monte {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes photo-revele {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0); }
+  }
+  @keyframes hero-masque { from { transform: translateY(105%); } to { transform: none; } }
+  @keyframes hero-losange { from { transform: rotate(-135deg) scale(0); } to { transform: rotate(45deg) scale(1); } }
+  @keyframes hero-trace {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes accordeon-ouvre {
+    from { grid-template-rows: 0fr; opacity: 0; }
+    to { grid-template-rows: 1fr; opacity: 1; }
+  }
+
+  /* Titre : 560 ms par mot, 60 ms entre deux mots (11 mots décalés au maximum). */
+  .hero-mot {
+    animation: hero-mot 1200ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 170ms);
+  }
+  .hero-monte { animation: hero-monte 900ms var(--ease-out) both; }
+  /* Titre : chaque mot monte de sous un masque (1 s, courbe douce), 110 ms entre deux mots. */
+  .hero-masque { position: relative; display: inline-block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; vertical-align: top; }
+  .hero-masque-mot { display: inline-block; animation: hero-masque 1000ms var(--ease-out) both; }
+  .hero-losange { animation: hero-losange 900ms var(--ease-out) both; }
+  .photo-revele { animation: photo-revele 560ms var(--ease-out) 200ms both; }
+  .hero-trace {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: hero-trace 560ms var(--ease-out) both;
+  }
+  details[open] > .accordeon-panneau { animation: accordeon-ouvre 320ms var(--ease-out); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-mot, .hero-monte, .hero-masque-mot, .hero-losange, .photo-revele, .hero-trace, details[open] > .accordeon-panneau {
+      animation: none;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---- V2 (DESIGN_V2.md) ---- */
+@layer components {
+  /* Bande de mots clés : 60 s par tour, arrêtable (bouton) et arrêtée sous reduced-motion. */
+  @keyframes bande-defile { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .bande-piste { animation: bande-defile 180s linear infinite; }
+  .bande:has(input:checked) .bande-piste { animation-play-state: paused; }
+
+  /* Écrans du téléphone de « Comment ça marche » : fondu croisé de 320 ms. */
+  .ecran-etape { opacity: 0; visibility: hidden; transition: opacity var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base); }
+  .ecran-etape[data-actif="oui"] { opacity: 1; visibility: visible; transition: opacity var(--dur-base) var(--ease-out), visibility 0s; }
+
+  /* Lien texte : soulignement qui se dessine de gauche à droite au survol. */
+  .lien-trace {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1.5px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size var(--dur-base) var(--ease-out);
+  }
+  .lien-trace:hover, .lien-trace:focus-visible { background-size: 100% 1.5px; }
+
+  /* Réserve en fin de page tant que le bandeau cookies est affiché : il ne masque jamais la fin du contenu. */
+  body:has(> .bandeau-cookies) > footer:last-of-type { padding-bottom: 8rem; }
+  body:has(> .bandeau-cookies):not(:has(> footer)) { padding-bottom: 8rem; }
+
+  /* Barre de progression de lecture : CSS seul, uniquement si le navigateur sait lier l'animation au défilement. */
+  .progression-lecture { display: none; }
+  @supports (animation-timeline: scroll()) {
+    @keyframes progression { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .progression-lecture {
+      display: block;
+      position: fixed; inset: 0 0 auto 0; z-index: 60; height: 2px;
+      background: var(--color-leaf); transform-origin: 0 50%;
+      animation: progression linear both; animation-timeline: scroll(root block);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* Bande arrêtée : tous les mots restent lisibles (retour à la ligne, voir BandeMotsCles), sans copie de bouclage. */
+    .bande-piste { animation: none; transform: none; }
+    .progression-lecture { display: none; }
+    .ecran-etape { transition: none; }
+  }
 }

@@ -1,0 +1,128 @@
+/* Généré : animation « chantier en direct », cycle de 28 s, CSS pur. */
+.ch { --ch-d: 48s; }
+@keyframes ch-scene {
+  0% { opacity:0 }
+  2% { opacity:1 }
+  93% { opacity:1 }
+  99% { opacity:0 }
+  100% { opacity:0 }
+}
+@keyframes ch-barre {
+  0% { transform:scaleX(0) }
+  4% { transform:scaleX(0) }
+  72% { transform:scaleX(1) }
+  100% { transform:scaleX(1) }
+}
+@keyframes ch-entete {
+  0% { clip-path:inset(0 100% 0 0);background-color:#0E4430 }
+  6% { clip-path:inset(0 100% 0 0);background-color:#0E4430 }
+  13% { clip-path:inset(0 0 0 0);background-color:#0E4430 }
+  22% { background-color:#0E4430 }
+  26% { background-color:#1F3B5B }
+  33% { background-color:#1F3B5B }
+  37% { background-color:#9C3D1E }
+  100% { clip-path:inset(0 0 0 0);background-color:#9C3D1E }
+}
+@keyframes ch-nom {
+  0% { clip-path:inset(0 100% 0 0) }
+  14% { clip-path:inset(0 100% 0 0) }
+  24% { clip-path:inset(0 0 0 0) }
+  100% { clip-path:inset(0 0 0 0) }
+}
+@keyframes ch-p1 {
+  0% { opacity:0;transform:translateY(14px) }
+  40% { opacity:0;transform:translateY(14px) }
+  44% { opacity:1;transform:none }
+  100% { opacity:1;transform:none }
+}
+@keyframes ch-p2 {
+  0% { opacity:0;transform:translateY(14px) }
+  47% { opacity:0;transform:translateY(14px) }
+  51% { opacity:1;transform:none }
+  100% { opacity:1;transform:none }
+}
+@keyframes ch-p3 {
+  0% { opacity:0;transform:translateY(14px) }
+  54% { opacity:0;transform:translateY(14px) }
+  58% { opacity:1;transform:none }
+  100% { opacity:1;transform:none }
+}
+@keyframes ch-p4 {
+  0% { opacity:0;transform:translateY(14px) }
+  61% { opacity:0;transform:translateY(14px) }
+  65% { opacity:1;transform:none }
+  100% { opacity:1;transform:none }
+}
+@keyframes ch-wa {
+  0% { opacity:0;transform:scale(.92) }
+  66% { opacity:0;transform:scale(.92) }
+  70% { opacity:1;transform:none }
+  100% { opacity:1;transform:none }
+}
+@keyframes ch-ligne {
+  0% { opacity:0;transform:translateY(6px) }
+  75% { opacity:0;transform:translateY(6px) }
+  79% { opacity:1;transform:none }
+  100% { opacity:1;transform:none }
+}
+@keyframes ch-squelette {
+  0% { opacity:1 }
+  10% { opacity:1 }
+  44% { opacity:.0 }
+  100% { opacity:0 }
+}
+@keyframes ch-e1 {
+  0% { color:var(--color-ink-soft);border-color:var(--color-linen) }
+  5% { color:var(--color-ink-soft);border-color:var(--color-linen) }
+  6% { color:var(--color-ink);border-color:var(--color-ink) }
+  13% { color:var(--color-ink);border-color:var(--color-ink) }
+  14% { color:var(--color-ink-soft);border-color:var(--color-linen) }
+  100% { color:var(--color-ink-soft);border-color:var(--color-linen) }
+}
+@keyframes ch-e2 {
+  0% { color:var(--color-ink-soft);border-color:var(--color-linen) }
+  14% { color:var(--color-ink-soft);border-color:var(--color-linen) }
+  15% { color:var(--color-ink);border-color:var(--color-ink) }
+  36% { color:var(--color-ink);border-color:var(--color-ink) }
+  37% { color:var(--color-ink-soft);border-color:var(--color-linen) }
+  100% { color:var(--color-ink-soft);border-color:var(--color-linen) }
+}
+@keyframes ch-e3 {
+  0% { color:var(--color-ink-soft);border-color:var(--color-linen) }
+  37% { color:var(--color-ink-soft);border-color:var(--color-linen) }
+  38% { color:var(--color-ink);border-color:var(--color-ink) }
+  64% { color:var(--color-ink);border-color:var(--color-ink) }
+  65% { color:var(--color-ink-soft);border-color:var(--color-linen) }
+  100% { color:var(--color-ink-soft);border-color:var(--color-linen) }
+}
+@keyframes ch-e4 {
+  0% { color:var(--color-ink-soft);border-color:var(--color-linen) }
+  65% { color:var(--color-ink-soft);border-color:var(--color-linen) }
+  66% { color:var(--color-ink);border-color:var(--color-ink) }
+  73% { color:var(--color-ink);border-color:var(--color-ink) }
+  74% { color:var(--color-ink-soft);border-color:var(--color-linen) }
+  100% { color:var(--color-ink-soft);border-color:var(--color-linen) }
+}
+@keyframes ch-e5 {
+  0% { color:var(--color-ink-soft);border-color:var(--color-linen) }
+  74% { color:var(--color-ink-soft);border-color:var(--color-linen) }
+  75% { color:var(--color-ink);border-color:var(--color-ink) }
+  100% { color:var(--color-ink);border-color:var(--color-ink) }
+}
+.ch .ch-anim { animation-duration: var(--ch-d); animation-iteration-count: infinite; animation-timing-function: cubic-bezier(.22,.61,.36,1); animation-fill-mode: both; }
+.ch-pause .ch-anim, .ch-pause.ch-anim { animation-play-state: paused; }
+.ch-s { animation-name: ch-scene; }
+.ch-b { animation-name: ch-barre; transform-origin: left; animation-timing-function: linear !important; }
+.ch-h { animation-name: ch-entete; }
+.ch-n { animation-name: ch-nom; animation-timing-function: steps(16, end) !important; }
+.ch-p1 { animation-name: ch-p1; } .ch-p2 { animation-name: ch-p2; } .ch-p3 { animation-name: ch-p3; } .ch-p4 { animation-name: ch-p4; }
+.ch-w { animation-name: ch-wa; } .ch-l { animation-name: ch-ligne; } .ch-q { animation-name: ch-squelette; }
+.ch-e1 { animation-name: ch-e1; } .ch-e2 { animation-name: ch-e2; } .ch-e3 { animation-name: ch-e3; } .ch-e4 { animation-name: ch-e4; } .ch-e5 { animation-name: ch-e5; }
+/* Mouvement réduit : image finale fixe. */
+@media (prefers-reduced-motion: reduce) {
+  .ch .ch-anim { animation: none !important; }
+  .ch .ch-h { background-color: #9C3D1E; }
+  .ch .ch-q { opacity: 0; }
+  .ch .ch-b { transform: none; }
+  .ch .ch-e5 { color: var(--color-ink); border-color: var(--color-ink); }
+}

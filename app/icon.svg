@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Boutique">
+  <rect width="64" height="64" rx="10" fill="#0A2F21"/>
+  <path d="M14 26 L18 15 H46 L50 26 Z" fill="#1DB954"/>
+  <path d="M16 26 H48 V48 H16 Z" fill="#F6F0E2"/>
+  <rect x="27" y="33" width="10" height="15" fill="#0E4430"/>
+</svg>
